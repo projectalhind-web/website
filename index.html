@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIG Welding Rods for Sale</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#14222e;--mute:#566875;--line:#d3dbe0;--steel:#1d3a4f;--arc:#0b6fb8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05}
+a{color:var(--arc)}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+header{background:var(--steel);color:#fff;padding:40px 0 32px;border-bottom:6px solid var(--arc)}
+h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+header p{max-width:60ch;margin-top:8px;color:#d5e2ec}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btns a{padding:11px 18px;border:2px solid #fff;border-radius:4px;color:#fff;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.btns a:first-child{background:#fff;color:var(--steel)}
+section{display:grid;grid-template-columns:260px 1fr;background:var(--card);border:1px solid var(--line);margin:24px 0}
+.photos{padding:12px;border-right:1px solid var(--line)}
+.photos img{display:block;width:100%;height:auto;margin-bottom:10px}
+.photos span{display:block;font-size:.85rem;color:var(--mute);margin-bottom:6px}
+.list{padding:16px;min-width:0}
+h2{font-size:1.7rem;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{background:#e3eaef;font-weight:600}
+th:last-child,td:last-child{text-align:right}
+tfoot td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink)}
+.note{background:var(--card);border-left:6px solid var(--arc);padding:16px;margin:24px 0;font-weight:600}
+footer{padding:8px 0 40px}
+@media(max-width:640px){section{grid-template-columns:1fr}.photos{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>TIG welding rods, ready stock</h1>
+<p><b id="all"></b> units available. Prices are negotiable once you confirm your interest in buying.</p>
+<div class="btns">
+<a href="tel:+966545369434">Call +966 54 536 9434</a>
+<a href="mailto:project.alhind@gmail.com?subject=Welding%20rod%20enquiry">Email project.alhind@gmail.com</a>
+</div>
+</div></header>
+<main class="wrap" id="stock"></main>
+<footer class="wrap">
+<p class="note">To get a price, call or email us with the item names and quantities you need.</p>
+</footer>
+<script>
+// Edit stock here: [item, size, quantity]. Totals update automatically.
+const groups=[
+{photos:[["https://i.ibb.co/CT3f2py/YELLOW.jpg"],["https://i.ibb.co/PGJnv4dd/SMT-625-3-2-MM-1.jpg","SMT-625"]],items:[
+["TIGROD 316L","2.4 mm",94],["TIGROD 308L","3.2 mm",83],["TIGROD 308L","2.4 mm",74],["TIGROD 309L","2.4 mm",14],["TIGROD 316L","3.2 mm",23],["TIGROD 12.61L","3.2 mm",9],["TIGROD 13.16L","2.4 mm",1],["TIGROD 308L","1.6 mm",2],["TIGROD 12.64","—",2],["TIGROD 13.23","—",2],["TIGROD 12.60","—",1],["SMT-625","3.2 mm",1]]},
+{photos:[["https://i.ibb.co/5g70MXzB/RED.jpg"]],items:[
+["ST-50.6","3.2 mm",60],["ST-50.3","3.2 mm",76],["80S-Ni1","2.4 mm",20],["ST-1N-50.6","2.4 mm",1],["ST-1N","2.4 mm",1]]},
+{photos:[["https://i.ibb.co/Mk2Txgk5/WHITE.jpg"]],items:[["13.23","3.2 mm",61]]},
+{photos:[["https://i.ibb.co/dJHmzsv5/PINK.jpg"]],items:[["TG-316L","2.2 mm",4]]},
+{photos:[["https://i.ibb.co/WWS5YcXy/GREY.jpg"]],items:[["ST-316L","3.2 mm",26]]}
+];
+const sum=a=>a.reduce((t,i)=>t+i[2],0);
+document.getElementById("all").textContent=groups.reduce((t,g)=>t+sum(g.items),0);
+document.getElementById("stock").innerHTML=groups.map((g,n)=>`<section>
+<div class="photos">${g.photos.map(([u,l])=>`${l?`<span>${l}</span>`:""}<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Photo of ${l||g.items[0][0]+" stock"}"></a>`).join("")}</div>
+<div class="list"><h2>Lot ${n+1}</h2><table>
+<thead><tr><th>Item</th><th>Size</th><th>Qty</th></tr></thead>
+<tbody>${g.items.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td colspan="2">Total</td><td>${sum(g.items)}</td></tr></tfoot>
+</table></div></section>`).join("");
+</script>
+</body>
+</html>
