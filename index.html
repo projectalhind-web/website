@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TIG Welding Rods for Sale</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f3;--card:#fff;--ink:#14222e;--mute:#566875;--line:#d3dbe0;--steel:#1d3a4f;--arc:#0b6fb8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -32,20 +32,46 @@ tfoot td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink)}
 .note{background:var(--card);border-left:6px solid var(--arc);padding:16px;margin:24px 0;font-weight:600}
 footer{padding:8px 0 40px}
 @media(max-width:640px){section{grid-template-columns:1fr}.photos{border-right:0;border-bottom:1px solid var(--line)}}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] button{font-family:Cairo,Tahoma,Arial,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.4}
+th,td{text-align:start}th:last-child,td:last-child{text-align:end}
+.photos{border-right:0;border-inline-end:1px solid var(--line)}
+.note{border-left:0;border-inline-start:6px solid var(--arc)}
+header{position:relative;padding-top:72px}
+button{font:600 1rem Barlow,Arial,sans-serif;cursor:pointer}
+.lang{padding:7px 16px;border:2px solid #fff;border-radius:4px;background:var(--steel);color:#fff}
+header .lang{position:absolute;top:16px;right:16px}
+#mini{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;direction:ltr;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;background:var(--steel);color:#fff;border-bottom:3px solid var(--arc);font-size:.9rem;visibility:hidden;transform:translateY(-100%);transition:transform .2s,visibility .2s}
+#mini.on{visibility:visible;transform:none}
+#mini b{flex:1 1 140px}#mini a{color:#fff;font-weight:600}
+#mini .lang{padding:3px 10px}
+dialog{margin:auto;border:0;border-top:6px solid var(--arc);border-radius:6px;padding:24px;width:min(340px,90vw);text-align:center;color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,40,.7)}
+dialog button{display:block;width:100%;padding:12px;margin:10px 0;border:2px solid var(--steel);border-radius:4px;background:#fff;color:var(--steel)}
+dialog button[value=ar]{background:var(--steel);color:#fff}
+@media(prefers-reduced-motion:reduce){#mini{transition:none}}
+@media(max-width:640px){.photos{border-inline-end:0}#mini .mail{font-size:.8rem}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>TIG welding rods, ready stock</h1>
-<p><b id="all"></b> units available. Prices are negotiable once you confirm your interest in buying.</p>
+<dialog id="pick" dir="rtl">
+<h2>اختر اللغة<br><span lang="en">Choose language</span></h2>
+<button value="ar">العربية</button>
+<button value="en" lang="en">English</button>
+<p>سيتم اختيار العربية خلال <b id="secs">15</b> ثانية<br><span lang="en" dir="ltr">Arabic is selected automatically</span></p>
+</dialog>
+<div id="mini"><b data-t="title"></b><a href="tel:+966545369434" data-t="call"></a><a class="mail" href="mailto:project.alhind@gmail.com">project.alhind@gmail.com</a><button class="lang" type="button"></button></div>
+<header><button class="lang" type="button"></button><div class="wrap">
+<h1 data-t="title"></h1>
+<p><b id="all"></b> <span data-t="intro"></span></p>
 <div class="btns">
-<a href="tel:+966545369434">Call +966 54 536 9434</a>
-<a href="mailto:project.alhind@gmail.com?subject=Welding%20rod%20enquiry">Email project.alhind@gmail.com</a>
+<a href="tel:+966545369434" data-t="call"></a>
+<a href="mailto:project.alhind@gmail.com?subject=Welding%20rod%20enquiry" data-t="mail"></a>
 </div>
 </div></header>
 <main class="wrap" id="stock"></main>
 <footer class="wrap">
-<p class="note">To get a price, call or email us with the item names and quantities you need.</p>
+<p class="note" data-t="note"></p>
 </footer>
 <script>
 // Edit stock here: [item, size, quantity]. Totals update automatically.
@@ -58,15 +84,36 @@ const groups=[
 {photos:[["https://i.ibb.co/dJHmzsv5/PINK.jpg"]],items:[["TG-316L","2.2 mm",4]]},
 {photos:[["https://i.ibb.co/WWS5YcXy/GREY.jpg"]],items:[["ST-316L","3.2 mm",26]]}
 ];
+const T={
+en:{title:"TIG welding rods, ready stock",intro:"units available. Prices are negotiable once you confirm your interest in buying.",call:"Call \u2066+966 54 536 9434\u2069",mail:"Email project.alhind@gmail.com",note:"To get a price, call or email us with the item names and quantities you need.",lot:"Lot",item:"Item",size:"Size",qty:"Qty",total:"Total",mm:"mm",photo:"Stock photo",other:"العربية",page:"TIG Welding Rods for Sale"},
+ar:{title:"أسياخ لحام تيج (TIG) متوفرة في المخزون",intro:"وحدة متوفرة. الأسعار قابلة للتفاوض بعد تأكيد رغبتكم في الشراء.",call:"اتصل \u2066+966 54 536 9434\u2069",mail:"راسلنا: project.alhind@gmail.com",note:"للحصول على السعر، اتصل بنا أو راسلنا مع ذكر أسماء الأصناف والكميات المطلوبة.",lot:"المجموعة",item:"الصنف",size:"المقاس",qty:"الكمية",total:"الإجمالي",mm:"مم",photo:"صورة المخزون",other:"English",page:"أسياخ لحام تيج للبيع"}
+};
 const sum=a=>a.reduce((t,i)=>t+i[2],0);
 document.getElementById("all").textContent=groups.reduce((t,g)=>t+sum(g.items),0);
+function setLang(l){
+const t=T[l],d=document.documentElement;
+d.lang=l;d.dir=l==="ar"?"rtl":"ltr";document.title=t.page;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+document.querySelectorAll(".lang").forEach(b=>b.textContent=t.other);
 document.getElementById("stock").innerHTML=groups.map((g,n)=>`<section>
-<div class="photos">${g.photos.map(([u,l])=>`${l?`<span>${l}</span>`:""}<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Photo of ${l||g.items[0][0]+" stock"}"></a>`).join("")}</div>
-<div class="list"><h2>Lot ${n+1}</h2><table>
-<thead><tr><th>Item</th><th>Size</th><th>Qty</th></tr></thead>
-<tbody>${g.items.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td></tr>`).join("")}</tbody>
-<tfoot><tr><td colspan="2">Total</td><td>${sum(g.items)}</td></tr></tfoot>
+<div class="photos">${g.photos.map(([u,p])=>`${p?`<span dir="ltr">${p}</span>`:""}<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t.photo} ${n+1}"></a>`).join("")}</div>
+<div class="list"><h2>${t.lot} ${n+1}</h2><table>
+<thead><tr><th>${t.item}</th><th>${t.size}</th><th>${t.qty}</th></tr></thead>
+<tbody>${g.items.map(i=>`<tr><td><bdi dir="ltr">${i[0]}</bdi></td><td>${i[1].replace("mm",t.mm)}</td><td>${i[2]}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td colspan="2">${t.total}</td><td>${sum(g.items)}</td></tr></tfoot>
 </table></div></section>`).join("");
+}
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>setLang(document.documentElement.lang==="ar"?"en":"ar"));
+const pick=document.getElementById("pick");
+let left=15,timer;
+function choose(l){clearInterval(timer);pick.close();setLang(l)}
+setLang("ar");
+pick.showModal();
+timer=setInterval(()=>{document.getElementById("secs").textContent=--left;if(left<=0)choose("ar")},1000);
+pick.querySelectorAll("button").forEach(b=>b.onclick=()=>choose(b.value));
+pick.addEventListener("cancel",e=>{e.preventDefault();choose("ar")});
+const mini=document.getElementById("mini"),head=document.querySelector("header");
+addEventListener("scroll",()=>mini.classList.toggle("on",scrollY>head.offsetHeight),{passive:true});
 </script>
 </body>
 </html>
